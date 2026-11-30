@@ -24,14 +24,14 @@ def arrow(x1, y1, x2, y2, color=PRIMARY, lw=1.6):
     ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>",
                  mutation_scale=13, color=color, lw=lw, shrinkA=0, shrinkB=0))
 
-ax.text(50, 57.5, "Stress x m6A dual-hotspot design: four-layer convergent evidence",
+ax.text(50, 57.5, "m6A-coupled program design: four-layer convergent evidence",
         ha="center", fontsize=11, fontweight="bold", color=DARK)
 
-box(6, 44, 26, 9, "Hotspot 1 - Chronic stress",
+box(6, 44, 26, 9, "Pool - Stress-response genes",
     ["GO:BP glucocorticoid /", "catecholamine / adrenergic", "gene sets  (n = 145)"],
     fc="#F7ECE9", ec=ACCENT)
-box(38, 44, 24, 9, "Hotspot 2 - m6A machinery",
-    ["25 regulators:", "10 writers / 2 erasers", "13 readers"],
+box(38, 44, 24, 9, "m6A machinery",
+    ["25 detectable regulators:", "9 writers / 2 erasers", "14 readers"],
     fc="#F7ECE9", ec=ACCENT)
 
 box(70, 44, 26, 9, "Coupling & selection",
@@ -48,7 +48,7 @@ layers = [
     ("Layer 3 - Single-cell", ["GSE184362", "177,490 cells, 21 samples",
      "follicular > p-EMT > dediff", "RAIR mets: both scores lowest"]),
     ("Layer 4 - Population", ["NHANES 2005-2018", "n = 70,190 (83 cases)",
-     "survey-weighted logistic regr.", "sleep disturb. OR=1.66, P=0.015"]),
+     "design-based svyglm", "sleep OR=1.66, P=0.09 (n.s.)"]),
 ]
 xs = [2.5, 27.5, 52.5, 77.5]
 ax.plot([12.75, 87.25], [41.2, 41.2], color=PRIMARY, lw=1.2)
@@ -58,8 +58,8 @@ for (title, lines), x in zip(layers, xs):
     arrow(x + 10.25, 41.2, x + 10.25, 35.8, lw=1.2)
 
 box(20, 4, 60, 10, "Convergent conclusion",
-    ["A stress x m6A coupled transcriptional program tracks thyrocyte dedifferentiation",
-     "and the radioiodine-refractory state; FTO/ALKBH5 axis + IGF2BP-NIS link nominated"],
+    ["An m6A-coexpression-coupled program marks thyrocyte dedifferentiation and the",
+     "RAI-refractory state (not stress-specific: P=0.43/0.78); FTO/ALKBH5 + IGF2BP-NIS nominated"],
     fc="#EAF1EE", ec=GREEN, fontsize=7.8)
 arrow(12.75, 20, 35, 14.6, lw=1.1, color=LIGHT)
 arrow(37.75, 20, 45, 14.6, lw=1.1, color=LIGHT)
