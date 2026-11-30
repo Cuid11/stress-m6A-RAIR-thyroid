@@ -1,5 +1,7 @@
 # Stress × m6A signature in radioiodine-refractory papillary thyroid cancer
 
+[![DOI](https://zenodo.org/badge/github/1477691964.svg)](https://doi.org/10.5281/zenodo.24688682)
+
 Analysis code for the manuscript:
 
 > **A stress–m6A coupled transcriptional signature tracks thyrocyte dedifferentiation
@@ -62,6 +64,11 @@ pip install -r requirements.txt
 adjust the path constants at the top of each script before running.
 Two GSE184362 samples (PTC1_T, PTC2_T) were unavailable at analysis time due to
 repeated NCBI transfer failures; 21/23 samples were used, as stated in the manuscript.
+
+## Citation
+
+If you use this code, please cite the archived release:
+**DOI: [10.5281/zenodo.24688682](https://doi.org/10.5281/zenodo.24688682)**
 
 ## License
 
