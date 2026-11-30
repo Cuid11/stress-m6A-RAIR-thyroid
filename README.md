@@ -1,5 +1,7 @@
 # Stress × m6A signature in radioiodine-refractory papillary thyroid cancer
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24680682.svg)](https://doi.org/10.5281/zenodo.24680682)
+
 Analysis code for the manuscript:
 
 > **A stress-response × m6A-coupled transcriptional signature is associated with
@@ -69,8 +71,8 @@ repeated NCBI transfer failures; 21/23 samples were used, as stated in the manus
 
 ## Citation
 
-If you use this code, please cite this repository:
-https://github.com/Cuid11/stress-m6A-RAIR-thyroid
+If you use this code, please cite the archived release:
+**DOI: [10.5281/zenodo.24680682](https://doi.org/10.5281/zenodo.24680682)** (cite all versions)
 
 ## License
 
