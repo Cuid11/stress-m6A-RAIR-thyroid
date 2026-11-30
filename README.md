@@ -2,8 +2,8 @@
 
 Analysis code for the manuscript:
 
-> **A stress–m6A coupled transcriptional signature tracks thyrocyte dedifferentiation
-> and radioiodine-refractory states in papillary thyroid cancer**
+> **A stress-response × m6A-coupled transcriptional signature is associated with
+> thyrocyte dedifferentiation and radioiodine-refractory features in papillary thyroid carcinoma**
 
 All results are derived exclusively from publicly available datasets.
 
@@ -22,9 +22,10 @@ All results are derived exclusively from publicly available datasets.
 01_tcga_discovery/     TCGA-THCA: m6A machinery vs TDS; BRAF-stratified and histology checks
     tcga_pilot.py            core correlations, Figs. 1B-E source panels
     tcga_braf_strata.py      within-strata and rank partial correlations
-02_signature/          Stress × m6A signature construction
+02_signature/          Stress-response × m6A signature construction
     build_signature.py       145 SRGs → 55 coupled candidates → LASSO 47-gene signature (Fig. 2)
     reduced_signature.py     18-gene reduced signature sensitivity analysis
+    nested_cv.py             nested 10-fold CV, selection repeated inside each fold (out-of-fold ρ=0.90)
 03_geo_validation/     External validation in GSE151179
     geo_inspect.py           series structure / metadata inspection
     fetch_gsm.py             per-sample record download
@@ -35,9 +36,11 @@ All results are derived exclusively from publicly available datasets.
     verify_gse184362.py      file integrity checks
     analyze_gse184362.py     QC, clustering, signature/TDS scoring (Fig. 4A-C)
     analyze_phenotypes.py    follicular / p-EMT / dediff phenotype mapping (Fig. 4D-E)
+    pseudobulk_rez.py        pseudobulk (sample/patient) + within-thyrocyte re-z sensitivity
 05_nhanes/             Population-level analyses
     nhanes_build.py          download and merge 7 cycles (pyreadstat parsing)
-    nhanes_analyze.py        survey-weighted logistic regression, Fig. 5
+    nhanes_analyze.py        weighted logistic regression (legacy, exploratory), Fig. 5
+    nhanes_svyglm.R          design-based survey-weighted logistic regression (R survey::svyglm, BH-FDR) — primary analysis
 06_figures/            Publication figure composition
     fig0_design.py           Fig. 1A study-design schematic
     fig1_compose.py / fig3_compose.py / fig4_compose.py   composite panels
@@ -46,6 +49,7 @@ All results are derived exclusively from publicly available datasets.
 ## Environment
 
 Python ≥ 3.10 with: `pandas numpy scipy scikit-learn statsmodels scanpy anndata matplotlib pyreadstat requests`
+R ≥ 4.4 with: `survey` (design-based NHANES analysis)
 
 ```bash
 pip install -r requirements.txt
