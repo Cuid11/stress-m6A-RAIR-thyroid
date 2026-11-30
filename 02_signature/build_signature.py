@@ -85,7 +85,7 @@ import matplotlib.pyplot as plt
 fig, axes = plt.subplots(1, 2, figsize=(12, 4.6))
 colors = ["#2e86ab" if c > 0 else "#d1495b" for c in sel]
 axes[0].barh(sel.index, sel.values, color=colors, edgecolor="white")
-axes[0].set_xlabel("LASSO coefficient"); axes[0].set_title(f"Stress x m6A signature ({len(sel)} genes)")
+axes[0].set_xlabel("LASSO coefficient"); axes[0].set_title(f"m6A-coupled signature ({len(sel)} genes)")
 ax = axes[1]
 ax.scatter(sig[is_braf], TDS[is_braf], s=8, alpha=0.5, color="#d1495b", label="BRAF+", edgecolor="none")
 ax.scatter(sig[~is_braf], TDS[~is_braf], s=8, alpha=0.5, color="#2e86ab", label="BRAF-/other", edgecolor="none")

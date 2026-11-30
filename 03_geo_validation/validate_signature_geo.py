@@ -107,7 +107,7 @@ ax.scatter(sig[tu], TDS[tu], s=30, c=cols, alpha=0.8, edgecolor="none")
 m_, b_ = np.polyfit(sig[tu], TDS[tu], 1)
 xs = np.linspace(sig[tu].min(), sig[tu].max(), 30)
 ax.plot(xs, m_*xs+b_, color="black", lw=1)
-ax.set_xlabel("Stress x m6A signature score"); ax.set_ylabel("TDS")
+ax.set_xlabel("m6A-coupled signature score"); ax.set_ylabel("TDS")
 ax.set_title(f"GSE151179 external validation (n={len(tu)})\nrho={r:.2f}, P={p:.1e}")
 from matplotlib.lines import Line2D
 ax.legend(handles=[Line2D([],[],marker='o',ls='',color="#d1495b",label="RAIR"),
