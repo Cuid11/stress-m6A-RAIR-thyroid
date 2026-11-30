@@ -28,6 +28,8 @@ All results are derived exclusively from publicly available datasets.
     build_signature.py       145 SRGs → 55 coupled candidates → LASSO 47-gene signature (Fig. 2)
     reduced_signature.py     18-gene reduced signature sensitivity analysis
     nested_cv.py             nested 10-fold CV, selection repeated inside each fold (out-of-fold ρ=0.90)
+    permutation_and_coverage.py   random-gene-set permutation control (B=200, null vs real ρ)
+                              + GSE151179 probe coverage report (TDS 16/16, signature 47/47)
 03_geo_validation/     External validation in GSE151179
     geo_inspect.py           series structure / metadata inspection
     fetch_gsm.py             per-sample record download
