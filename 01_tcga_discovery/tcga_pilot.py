@@ -38,6 +38,11 @@ print("tumor:", len(tumor), "normal:", len(normal))
 X = expr[tumor]
 Xn = expr[normal]
 
+# resolve gene-symbol aliases BEFORE any correlation (fixes VIRMA NaN bug)
+for a, b in {"VIRMA": "KIAA1429"}.items():
+    if a not in X.index and b in X.index:
+        X.loc[a] = X.loc[b]; Xn.loc[a] = Xn.loc[b]
+
 def zrow(g):
     if g not in X.index:
         return None
@@ -65,18 +70,20 @@ for g in STRESS_PROXY: grp[g] = "stress-proxy"
 cor["group"] = [grp.get(g, "?") for g in cor.index]
 cor = cor.sort_values("rho")
 cor.to_csv(f"{FIG}/tcga_m6A_vs_TDS_correlations.csv")
+dropped = cor.index[cor["rho"].isna()].tolist()
+print("not assayed in HiSeqV2 (excluded from plot):", dropped)
+cor_plot = cor.dropna(subset=["rho"])
 print(cor.round(3).to_string())
 
 # ---- figure 1: correlation barplot ----
 colors = {"writers": "#d1495b", "erasers": "#2e86ab", "readers": "#8e7cc3", "stress-proxy": "#e8a33d"}
 fig, ax = plt.subplots(figsize=(9, 7))
-ax.barh(cor.index, cor["rho"], color=[colors[g] for g in cor["group"]], edgecolor="white")
+ax.barh(cor_plot.index, cor_plot["rho"], color=[colors[g] for g in cor_plot["group"]], edgecolor="white")
 ax.axvline(0, color="grey", lw=0.8)
 ax.set_xlabel("Spearman rho with Thyroid Differentiation Score (TDS)")
-ax.set_title("TCGA-THCA (n=%d tumors): m6A machinery vs TDS" % len(tumor))
-for lbl, c in colors.items():
-    ax.barh([], [], color=c, label=lbl)
-ax.legend(loc="lower right")
+ax.set_title("TCGA-THCA (n=%d tumors): 25 detectable m6A regulators (of 27 candidates) vs TDS" % len(tumor))
+from matplotlib.patches import Patch
+ax.legend(handles=[Patch(color=c, label=lbl) for lbl, c in colors.items()], loc="lower right")
 plt.tight_layout(); plt.savefig(f"{FIG}/fig1_m6A_vs_TDS_barplot.png", dpi=160); plt.close()
 
 # ---- figure 2: key scatters ----
@@ -123,10 +130,6 @@ s, p = stats.mannwhitneyu(TDS, TDS_n)
 print("TDS tumor vs normal P=%.1e" % p)
 
 # ---- writer/eraser composite scores vs TDS ----
-alias = {"VIRMA": "KIAA1429"}
-for a, b in alias.items():
-    if a not in X.index and b in X.index:
-        X.loc[a] = X.loc[b]; Xn.loc[a] = Xn.loc[b]
 w = pd.DataFrame({g: zrow(g)[tumor] for g in M6A["writers"] if zrow(g) is not None}).mean(axis=1)
 e = pd.DataFrame({g: zrow(g)[tumor] for g in M6A["erasers"] if zrow(g) is not None}).mean(axis=1)
 for name, sc in [("writer_score", w), ("eraser_score", e), ("eraser-writer", e - w)]:

@@ -1,10 +1,10 @@
-# Stress × m6A signature in radioiodine-refractory papillary thyroid cancer
+# m6A-coupled transcriptional program in radioiodine-refractory papillary thyroid cancer
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24680682.svg)](https://doi.org/10.5281/zenodo.24680682)
 
 Analysis code for the manuscript:
 
-> **A stress-response × m6A-coupled transcriptional signature is associated with
+> **An m6A-coexpression-coupled transcriptional program is associated with
 > thyrocyte dedifferentiation and radioiodine-refractory features in papillary thyroid carcinoma**
 
 All results are derived exclusively from publicly available datasets.
@@ -23,13 +23,18 @@ All results are derived exclusively from publicly available datasets.
 ```
 01_tcga_discovery/     TCGA-THCA: m6A machinery vs TDS; BRAF-stratified and histology checks
     tcga_pilot.py            core correlations, Figs. 1B-E source panels
+                           (25 detectable of 27 candidate regulators; VIRMA analyzed as KIAA1429,
+                            METTL16/HNRNPG not assayed; NaN-safe plotting)
     tcga_braf_strata.py      within-strata and rank partial correlations
-02_signature/          Stress-response × m6A signature construction
+02_signature/          m6A-coupled signature construction from a stress-response gene pool
     build_signature.py       145 SRGs → 55 coupled candidates → LASSO 47-gene signature (Fig. 2)
     reduced_signature.py     18-gene reduced signature sensitivity analysis
     nested_cv.py             nested 10-fold CV, selection repeated inside each fold (out-of-fold ρ=0.90)
-    permutation_and_coverage.py   random-gene-set permutation control (B=200, null vs real ρ)
+    permutation_and_coverage.py   random-gene-set permutation control (B=200, P=0.43)
                               + GSE151179 probe coverage report (TDS 16/16, signature 47/47)
+    permutation_matched.py   TDS-correlation-matched permutation control (B=200, P=0.78):
+                              the decisive specificity test behind the dedifferentiation-
+                              coupled (not stress-specific) framing
 03_geo_validation/     External validation in GSE151179
     geo_inspect.py           series structure / metadata inspection
     fetch_gsm.py             per-sample record download
@@ -74,7 +79,7 @@ repeated NCBI transfer failures; 21/23 samples were used, as stated in the manus
 ## Citation
 
 If you use this code, please cite the archived release:
-**DOI: [10.5281/zenodo.24680682](https://doi.org/10.5281/zenodo.24680682)** (cite all versions)
+**Concept DOI (cites all versions): [10.5281/zenodo.24680682](https://doi.org/10.5281/zenodo.24680682)**
 
 ## License
 
