@@ -28,6 +28,7 @@ All results are derived exclusively from publicly available datasets.
 01_tcga_discovery/     TCGA-THCA: m6A machinery vs TDS; BRAF-stratified and histology checks
     tcga_pilot.py            core correlations, Figs. 1B-E source panels
     tcga_braf_strata.py      within-strata and rank partial correlations
+    tcga_clinical_correlates.py   signature vs lymph-node burden / stage, multivariable models (Fig. 6, Table 2, Table S7)
 02_signature/          Stress × m6A signature construction
     build_signature.py       145 SRGs → 55 coupled candidates → LASSO 47-gene signature (Fig. 2)
     reduced_signature.py     18-gene reduced signature sensitivity analysis
