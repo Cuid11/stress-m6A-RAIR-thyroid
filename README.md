@@ -20,6 +20,7 @@ All results are derived exclusively from publicly available datasets.
 | NHANES 2005–2018 | [CDC/NCHS](https://wwwn.cdc.gov/nchs/nhanes/) | 7 pooled cycles, n = 70,190 (DEMO / MCQ / DPQ / SLQ / BMX modules) |
 | RM2Target v2.0 | [rm2target.canceromics.org](http://rm2target.canceromics.org) (browse API, 2026-12-01) | validated / binding / perturbation WER–target evidence for m6A |
 | ENCORI/starBase | [rnasysu.com/encori](https://rnasysu.com/encori) (RBPTarget API, hg38) | CLIP-seq RBP binding for SLC5A5, PAX8, TG |
+| LINCS L1000 | [clue.io](https://clue.io) / [iLINCS](https://www.ilincs.org) | 33,132 compound perturbation profiles (3,921 compounds) used for the reversal screen |
 
 ## Pipeline layout
 
@@ -30,6 +31,7 @@ All results are derived exclusively from publicly available datasets.
 02_signature/          Stress × m6A signature construction
     build_signature.py       145 SRGs → 55 coupled candidates → LASSO 47-gene signature (Fig. 2)
     reduced_signature.py     18-gene reduced signature sensitivity analysis
+    signature_47vs18_comparison.py   head-to-head 47- vs 18-gene comparison across four data layers (Table S4)
 03_geo_validation/     External validation
     geo_inspect.py           GSE151179 series structure / metadata inspection
     fetch_gsm.py             per-sample record download
@@ -42,20 +44,27 @@ All results are derived exclusively from publicly available datasets.
     analyze_gse184362.py     QC, clustering, signature/TDS scoring (Fig. 4A-C)
     analyze_phenotypes.py    follicular / p-EMT / dediff phenotype mapping (Fig. 4D-E)
     dpt_thyrocyte.py         diffusion pseudotime in thyrocytes (Fig. S2)
+    pseudobulk_rez.py        pseudobulk REZ gradient analyses by patient/sample
+    a2_export_for_R.py       export 5,000-thyrocyte CP10k matrix for scTenifoldKnk
+    insilico_ko_sctenifoldknk.R   virtual knockout of IGF2BP2/IGF2BP3/FTO/ALKBH5 (Fig. S6)
+    a2_ko_enrichment.py      TDS/signature deregulation enrichment tests (Fig. S6, Table S6)
 05_nhanes/             Population-level analyses
     nhanes_build.py          download and merge 7 cycles (pyreadstat parsing)
-    nhanes_analyze.py        survey-weighted logistic regression, Fig. 6
+    nhanes_analyze.py        survey-weighted logistic regression, Fig. S5
 06_figures/            Publication figure composition
     fig0_design.py           Fig. 1A study-design schematic
     fig1_compose.py / fig3_compose.py / fig4_compose.py   composite panels
 07_orthogonal/         Orthogonal m6A-target evidence
     rm2target_evidence.py    RM2Target v2.0 per-gene evidence, enrichment, heatmap (Fig. S1, Table S1)
     encori_and_tcga_strata.py  ENCORI CLIP for SLC5A5/PAX8/TG; IGF2BP2 stratification in TCGA
+    site_level_clip_evidence.py   site-level CLIP region distribution, 3'UTR permutation test (Fig. S3, Table S3)
+08_repositioning/      Computational drug repositioning
+    lincs_reversal.py        LINCS L1000 reversal screen of the signature-high state (Fig. S4)
 ```
 
 ## Environment
 
-Python ≥ 3.10 with: `pandas numpy scipy scikit-learn statsmodels scanpy anndata matplotlib pyreadstat requests`
+Python ≥ 3.10 with: `pandas numpy scipy scikit-learn statsmodels scanpy anndata matplotlib pyreadstat requests`; R ≥ 4.3 with `scTenifoldKnk` and `Matrix` for the in-silico knockout step.
 
 ```bash
 pip install -r requirements.txt
@@ -64,7 +73,7 @@ pip install -r requirements.txt
 ## Reproducing
 
 1. Download the source data from the links above into a local `data/` directory.
-2. Run the stage folders in numeric order (`01` → `07`); each script writes its
+2. Run the stage folders in numeric order (`01` → `08`); each script writes its
    intermediate tables and figure panels under `data/` and `figures/`.
 3. Run `06_figures/` scripts to compose the publication figures.
 
