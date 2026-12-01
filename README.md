@@ -14,7 +14,7 @@ All results are derived exclusively from publicly available datasets.
 | Dataset | Access | Content |
 |---|---|---|
 | TCGA-THCA | [UCSC Xena](https://xenabrowser.net) (HiSeqV2 normalized expression), [cBioPortal](https://www.cbioportal.org/study/summary?id=thca_tcga) (BRAF/RAS calls) | 505 primary tumors, 59 adjacent normals |
-| GSE151179 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151179) | 39 metastatic PTCs with RAI-response annotation + 13 non-neoplastic thyroids (Clariom S Human) |
+| GSE151179 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151179) | 39 PTC samples (17 primary tumors and 5 synchronous LNMs pre-RAI, 17 post-RAI refractory LNMs; 35 refractory / 4 avid) + 13 non-neoplastic thyroids (Clariom S Human) |
 | GSE33630 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE33630), processed via [refine.bio](https://www.refine.bio) | 45 non-neoplastic thyroids, 49 PTCs, 11 ATCs (HG-U133 Plus 2.0) |
 | GSE184362 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184362) | 10X single-cell RNA-seq across the PTC clinical course (21 of 23 samples analyzed; 177,490 cells post-QC) |
 | NHANES 2005–2018 | [CDC/NCHS](https://wwwn.cdc.gov/nchs/nhanes/) | 7 pooled cycles, n = 70,190 (DEMO / MCQ / DPQ / SLQ / BMX modules) |
@@ -59,6 +59,7 @@ All results are derived exclusively from publicly available datasets.
     rm2target_evidence.py    RM2Target v2.0 per-gene evidence, enrichment, heatmap (Fig. S1, Table S1)
     encori_and_tcga_strata.py  ENCORI CLIP for SLC5A5/PAX8/TG; IGF2BP2 stratification in TCGA
     site_level_clip_evidence.py   site-level CLIP region distribution, 3'UTR permutation test (Fig. S3, Table S3)
+    g1_null_enrichment.py    null-signature CLIP-enrichment specificity controls (random / TDS-matched / expression-matched nulls)
 08_repositioning/      Computational drug repositioning
     lincs_reversal.py        LINCS L1000 reversal screen of the signature-high state (Fig. S4)
 ```
