@@ -87,9 +87,11 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
 from matplotlib.patches import Patch
 
-wers = ["METTL3", "METTL14", "WTAP", "FTO", "ALKBH5", "YTHDF1", "YTHDF2",
-        "YTHDF3", "YTHDC1", "IGF2BP1", "IGF2BP2", "IGF2BP3", "HNRNPA2B1",
-        "HNRNPC", "ELAVL1"]
+# 19 regulators with CLIP-tier records for the signature (columns of
+# rm2target_clip_signature_pivot.csv)
+wers = ["METTL3", "METTL14", "WTAP", "RBM15", "RBMX", "FTO", "ALKBH5",
+        "YTHDF1", "YTHDF2", "YTHDF3", "YTHDC1", "YTHDC2", "IGF2BP1",
+        "IGF2BP2", "IGF2BP3", "HNRNPA2B1", "HNRNPC", "FMR1", "ELAVL1"]
 M = np.zeros((len(sig), len(wers)))
 for i, g in enumerate(sig.index):
     s = df[df.sig_gene == g.upper()]
@@ -103,7 +105,7 @@ for i, g in enumerate(sig.index):
             M[i, j] = 2
         elif sw.bindingCount.sum() > 0:
             M[i, j] = 1
-fig, ax = plt.subplots(figsize=(9.5, 10.5))
+fig, ax = plt.subplots(figsize=(10.5, 10.5))
 cmap = ListedColormap(["#f2f2f2", "#9ecae1", "#4292c6", "#cb181d"])
 ax.imshow(M, aspect="auto", cmap=cmap, vmin=0, vmax=3)
 ax.set_xticks(range(len(wers)))
@@ -111,7 +113,8 @@ ax.set_xticklabels(wers, rotation=45, ha="right", fontsize=8)
 ax.set_yticks(range(len(sig)))
 ax.set_yticklabels(sig.index, fontsize=6.5)
 ax.set_title("RM2Target v2.0 evidence for the 47 signature genes\n"
-             "(Homo sapiens, m6A; evidence tier per WER)", fontsize=11)
+             "(Homo sapiens, m6A; 19 WERs with CLIP-tier records; "
+             "evidence tier per WER)", fontsize=10.5)
 ax.set_xticks(np.arange(-.5, len(wers)), minor=True)
 ax.set_yticks(np.arange(-.5, len(sig)), minor=True)
 ax.grid(which="minor", color="white", linewidth=0.4)
