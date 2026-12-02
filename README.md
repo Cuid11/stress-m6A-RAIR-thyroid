@@ -39,6 +39,7 @@ All results are derived exclusively from publicly available datasets.
     geo_pilot.py / geo_analyze.py   group analyses (Fig. 3A)
     validate_signature_geo.py       signature validation, ρ=0.63 (Fig. 3B-C)
     gse33630_refinebio.py    independent validation across normal→PTC→ATC (Fig. 5)
+    tds_reference_auc.py     TDS-itself reference AUCs (Table S4 head-to-head control rows)
 04_singlecell/         Single-cell analyses in GSE184362
     download_gse184362.py    resumable downloader with size/gzip verification
     verify_gse184362.py      file integrity checks
