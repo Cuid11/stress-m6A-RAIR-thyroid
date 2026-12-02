@@ -16,7 +16,7 @@ All results are derived exclusively from publicly available datasets.
 | TCGA-THCA | [UCSC Xena](https://xenabrowser.net) (HiSeqV2 normalized expression), [cBioPortal](https://www.cbioportal.org/study/summary?id=thca_tcga) (BRAF/RAS calls) | 505 primary tumors, 59 adjacent normals |
 | GSE151179 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151179) | 39 PTC samples (17 primary tumors and 5 synchronous LNMs pre-RAI, 17 post-RAI refractory LNMs; 35 refractory / 4 avid) + 13 non-neoplastic thyroids (Clariom S Human) |
 | GSE33630 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE33630), processed via [refine.bio](https://www.refine.bio) | 45 non-neoplastic thyroids, 49 PTCs, 11 ATCs (HG-U133 Plus 2.0) |
-| GSE184362 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184362) | 10X single-cell RNA-seq across the PTC clinical course (21 of 23 samples analyzed; 177,490 cells post-QC) |
+| GSE184362 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184362) | 10X single-cell RNA-seq across the PTC clinical course (23 of 23 samples analyzed; 196,204 cells post-QC) |
 | NHANES 2005–2018 | [CDC/NCHS](https://wwwn.cdc.gov/nchs/nhanes/) | 7 pooled cycles, n = 70,190 (DEMO / MCQ / DPQ / SLQ / BMX modules) |
 | RM2Target v2.0 | [rm2target.canceromics.org](http://rm2target.canceromics.org) (browse API, 2026-12-01) | validated / binding / perturbation WER–target evidence for m6A |
 | ENCORI/starBase | [rnasysu.com/encori](https://rnasysu.com/encori) (RBPTarget API, hg38) | CLIP-seq RBP binding for SLC5A5, PAX8, TG |
@@ -81,8 +81,8 @@ pip install -r requirements.txt
 
 **Note:** scripts contain absolute paths from the authors' analysis environment;
 adjust the path constants at the top of each script before running.
-Two GSE184362 samples (PTC1_T, PTC2_T) were unavailable at analysis time due to
-repeated NCBI transfer failures; 21/23 samples were used, as stated in the manuscript.
+All 23 GSE184362 samples are analyzed (PTC1_T and PTC2_T were recovered after
+initial NCBI transfer failures and the full single-cell layer was re-run).
 
 ## License
 
