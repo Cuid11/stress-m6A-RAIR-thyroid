@@ -70,12 +70,10 @@ for g in genes:
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
 order = ["BRAF_V600E","RAS","WT/other"]
 data = [TDS[group == g].values for g in order]
-bp = axes[0].boxplot(data, labels=["BRAF V600E","RAS","WT/other"], patch_artist=True)
+bp = axes[0].boxplot(data, labels=["BRAF V600E","RAS","WT/other"], patch_classic=True) if False else axes[0].boxplot(data, labels=["BRAF V600E","RAS","WT/other"], patch_artist=True)
 for patch, c in zip(bp["boxes"], ["#d1495b","#2e86ab","#999999"]):
     patch.set_facecolor(c); patch.set_alpha(0.6)
 axes[0].set_ylabel("TDS"); axes[0].set_title("TDS by driver group")
-for g, c in [("ALKBH5","#2e86ab"), ("METTL3","#d1495b")]:
-    pass
 g = "ALKBH5"
 for grp, c in [("BRAF_V600E","#d1495b"), ("RAS","#2e86ab"), ("WT/other","#999999")]:
     m = group == grp
@@ -87,3 +85,15 @@ axes[1].set_xlabel("ALKBH5 (log2 norm)"); axes[1].set_ylabel("TDS")
 axes[1].set_title("ALKBH5 vs TDS within strata"); axes[1].legend(fontsize=8)
 plt.tight_layout(); plt.savefig(f"{FIG}/fig4_BRAF_strata.png", dpi=160); plt.close()
 print("\nDONE")
+
+# --- signature-level stability within BRAF strata (added 2026-12-02; reports rho=0.82/0.94) ---
+coef = pd.read_csv(f"{FIG}/signature_lasso_TDS.csv", index_col=0).iloc[:, 0]
+sig_genes = [g for g in coef.index if g in zX.index]
+sig = zX.loc[sig_genes].mul(coef[sig_genes], axis=0).sum(axis=0)
+r_all, p_all = stats.spearmanr(sig, TDS)
+mb = is_braf.values
+r_b, p_b = stats.spearmanr(sig[mb], TDS[mb])
+r_n, p_n = stats.spearmanr(sig[~mb], TDS[~mb])
+print(f"\nsignature vs TDS: all n={len(sig)} rho={r_all:.3f}")
+print(f"  BRAF+ n={mb.sum()} rho={r_b:.3f} P={p_b:.1e}")
+print(f"  BRAF- n={(~mb).sum()} rho={r_n:.3f} P={p_n:.1e}")
