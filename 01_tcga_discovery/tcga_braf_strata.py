@@ -89,13 +89,16 @@ plt.tight_layout(); plt.savefig(f"{FIG}/fig4_BRAF_strata.png", dpi=160); plt.clo
 print("\nDONE")
 
 # --- signature-level stability within BRAF strata (added 2026-12-02; reports rho=0.82/0.94) ---
+# stratification uses the same `group` definition as Methods 4.1 (BRAF assigned first,
+# RAS overwrites: the single BRAF/KRAS double-mutant patient falls in the RAS stratum),
+# giving BRAF-mutant n=240 / BRAF-negative n=265.
 coef = pd.read_csv(f"{FIG}/signature_lasso_TDS.csv", index_col=0).iloc[:, 0]
 sig_genes = [g for g in coef.index if g in zX.index]
 sig = zX.loc[sig_genes].mul(coef[sig_genes], axis=0).sum(axis=0)
 r_all, p_all = stats.spearmanr(sig, TDS)
-mb = is_braf.values
+mb = (group == "BRAF_V600E").values
 r_b, p_b = stats.spearmanr(sig[mb], TDS[mb])
 r_n, p_n = stats.spearmanr(sig[~mb], TDS[~mb])
 print(f"\nsignature vs TDS: all n={len(sig)} rho={r_all:.3f}")
-print(f"  BRAF+ n={mb.sum()} rho={r_b:.3f} P={p_b:.1e}")
-print(f"  BRAF- n={(~mb).sum()} rho={r_n:.3f} P={p_n:.1e}")
+print(f"  BRAF-mutant  n={mb.sum()} rho={r_b:.3f} P={p_b:.1e}")
+print(f"  BRAF-negative n={(~mb).sum()} rho={r_n:.3f} P={p_n:.1e}")
