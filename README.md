@@ -4,8 +4,7 @@
 
 Analysis code for the manuscript:
 
-> **An m6A-coexpression-coupled transcriptional program is associated with
-> thyrocyte dedifferentiation and radioiodine-refractory features in papillary thyroid carcinoma**
+> **An m6A-coupled signature marks thyroid dedifferentiation and RAI-refractory features**
 
 All results are derived exclusively from publicly available datasets.
 
