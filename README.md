@@ -15,6 +15,7 @@ All results are derived exclusively from publicly available datasets.
 | TCGA-THCA | [UCSC Xena](https://xenabrowser.net) (HiSeqV2 normalized expression), [cBioPortal](https://www.cbioportal.org/study/summary?id=thca_tcga) (BRAF/RAS calls) | 505 primary tumors, 59 adjacent normals |
 | GSE151179 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151179) | 39 PTC samples (17 primary tumors and 5 synchronous LNMs pre-RAI, 17 post-RAI refractory LNMs; 35 refractory / 4 avid) + 13 non-neoplastic thyroids (Clariom S Human) |
 | GSE33630 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE33630), processed via [refine.bio](https://www.refine.bio) | 45 non-neoplastic thyroids, 49 PTCs, 11 ATCs (HG-U133 Plus 2.0) |
+| GSE126698 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE126698) | 6 non-neoplastic thyroids, 6 PTCs, 6 FTCs, 10 ATCs (total RNA-seq) |
 | GSE184362 | [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184362) | 10X single-cell RNA-seq across the PTC clinical course (23 of 23 samples analyzed; 196,204 cells post-QC) |
 | NHANES 2005–2018 | [CDC/NCHS](https://wwwn.cdc.gov/nchs/nhanes/) | 7 pooled cycles, n = 70,190 (DEMO / MCQ / DPQ / SLQ / BMX modules) |
 | RM2Target v2.0 | [rm2target.canceromics.org](http://rm2target.canceromics.org) (browse API, 2026-12-01) | validated / binding / perturbation WER–target evidence for m6A |
@@ -38,6 +39,7 @@ All results are derived exclusively from publicly available datasets.
     geo_pilot.py / geo_analyze.py   group analyses (Fig. 3A)
     validate_signature_geo.py       signature validation, ρ=0.63 (Fig. 3B-C)
     gse33630_refinebio.py    independent validation across normal→PTC→ATC (Fig. 5)
+    b2_gse126698_validation.py  second independent validation incl. FTC, ρ=0.81 (Fig. S7)
     tds_reference_auc.py     TDS-itself reference AUCs (Table S4 head-to-head control rows)
 04_singlecell/         Single-cell analyses in GSE184362
     download_gse184362.py    resumable downloader with size/gzip verification
@@ -55,11 +57,13 @@ All results are derived exclusively from publicly available datasets.
 06_figures/            Publication figure composition
     fig0_design.py           Fig. 1A study-design schematic
     fig1_compose.py / fig3_compose.py / fig4_compose.py   composite panels
+    graphical_abstract.py      graphical abstract composition
 07_orthogonal/         Orthogonal m6A-target evidence
     rm2target_evidence.py    RM2Target v2.0 per-gene evidence, enrichment, heatmap (Fig. S1, Table S1)
     encori_and_tcga_strata.py  ENCORI CLIP for SLC5A5/PAX8/TG; IGF2BP2 stratification in TCGA
     site_level_clip_evidence.py   site-level CLIP region distribution, 3'UTR permutation test (Fig. S3, Table S3)
     g1_null_enrichment.py    null-signature CLIP-enrichment specificity controls (random / TDS-matched / expression-matched nulls)
+    proteomics_reader_direction.py   m6A-regulator protein directions in the independent 118-case FFPE cohort (PXD068266; journal supplementary mmc2.xlsx)
 08_repositioning/      Computational drug repositioning
     lincs_reversal.py        LINCS L1000 reversal screen of the signature-high state (Fig. S4)
 ```
